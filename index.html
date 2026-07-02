@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resumen PDF por correo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">Automatizacion con n8n</p>
+          <h1 id="page-title">Resume un PDF y recibe el resultado en tu correo.</h1>
+          <p class="lede">
+            Sube un documento PDF, escribe el correo de destino y la pagina enviara ambos datos a tu webhook de n8n para generar y entregar el resumen.
+          </p>
+        </div>
+
+        <form id="summaryForm" class="upload-panel" novalidate>
+          <div class="field-group">
+            <label for="email">Correo electronico</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="nombre@empresa.com"
+              autocomplete="email"
+              required
+            >
+            <p class="field-error" id="emailError"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="pdfFile">Archivo PDF</label>
+            <label class="drop-zone" id="dropZone" for="pdfFile">
+              <input id="pdfFile" name="pdf_file" type="file" accept="application/pdf,.pdf" required>
+              <span class="drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img">
+                  <path d="M12 3v10m0-10 4 4m-4-4-4 4M5 15v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3" />
+                </svg>
+              </span>
+              <span class="drop-title" id="fileName">Selecciona o arrastra un PDF</span>
+              <span class="drop-meta">Maximo recomendado: 20 MB</span>
+            </label>
+            <p class="field-error" id="fileError"></p>
+          </div>
+
+          <div class="options-row">
+            <label class="checkbox-line">
+              <input id="includeDetails" name="include_details" type="checkbox" checked>
+              <span>Incluir puntos clave y acciones sugeridas</span>
+            </label>
+          </div>
+
+          <button class="submit-button" id="submitButton" type="submit">
+            <span class="button-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <path d="m22 2-7 20-4-9-9-4 20-7Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+            </span>
+            Enviar a n8n
+          </button>
+
+          <div class="status-box" id="statusBox" role="status" aria-live="polite">
+            Completa los datos para iniciar la automatizacion.
+          </div>
+        </form>
+      </section>
+
+      <aside class="process-panel" aria-label="Proceso">
+        <div class="process-step is-active">
+          <span>1</span>
+          <p>La pagina recibe el PDF y el correo.</p>
+        </div>
+        <div class="process-step">
+          <span>2</span>
+          <p>n8n extrae el texto y solicita el resumen a la IA.</p>
+        </div>
+        <div class="process-step">
+          <span>3</span>
+          <p>El resumen se envia al correo indicado.</p>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
